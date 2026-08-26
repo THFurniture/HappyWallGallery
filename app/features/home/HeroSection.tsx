@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowLink } from "../../shared/ui/ArrowLink";
 
-const heroImage = encodeURI("/ART/RONAN ART/ronan-blue-gold-wave-full.png");
+const heroImage = encodeURI("/ART/RONAN ART/ronan-blue-gold-wave-full.webp");
 
 const rise = {
   initial: { opacity: 0, y: 32 },

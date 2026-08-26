@@ -1,6 +1,7 @@
-import type { Route } from "./+types/artist";
+﻿import type { Route } from "./+types/artist";
 import { ArtistDetailPage } from "../features/artists/ArtistDetailPage";
 import { getArtist } from "../features/artists/artists";
+import { pageMeta } from "../shared/seo/meta";
 
 export function loader({ params }: Route.LoaderArgs) {
   const artist = getArtist(params.slug);
@@ -11,11 +12,12 @@ export function loader({ params }: Route.LoaderArgs) {
 }
 
 export function meta({ loaderData }: Route.MetaArgs) {
-  if (!loaderData) return [{ title: "Artist — Happy Wall Gallery" }];
-  return [
-    { title: `${loaderData.artist.name} — Happy Wall Gallery` },
-    { name: "description", content: loaderData.artist.tagline },
-  ];
+  if (!loaderData) return [{ title: "Artist - Happy Wall Gallery" }];
+  return pageMeta({
+    title: `${loaderData.artist.name} - Happy Wall Gallery`,
+    description: loaderData.artist.tagline,
+    image: `/og/artist-${loaderData.artist.slug}.jpg`,
+  });
 }
 
 export default function Artist({ loaderData }: Route.ComponentProps) {

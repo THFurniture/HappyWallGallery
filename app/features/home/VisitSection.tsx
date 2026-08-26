@@ -1,7 +1,7 @@
 import { Reveal } from "../../shared/ui/Reveal";
 import { ArrowLink } from "../../shared/ui/ArrowLink";
 
-const visitImage = encodeURI("/ART/NOEMI ART/noemi-soft-beach-horizon.png");
+const visitImage = encodeURI("/ART/NOEMI ART/noemi-soft-beach-horizon.webp");
 
 export function VisitSection() {
   return (

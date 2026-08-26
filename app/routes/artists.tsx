@@ -1,14 +1,13 @@
-import { ArtistsPage } from "../features/artists/ArtistsPage";
+﻿import { ArtistsPage } from "../features/artists/ArtistsPage";
+import { pageMeta } from "../shared/seo/meta";
 
 export function meta() {
-  return [
-    { title: "Artists — Happy Wall Gallery" },
-    {
-      name: "description",
-      content:
-        "Meet the artists of Happy Wall Gallery: Marzi, Naser, Noemi, and Ronan — painting, sculpture, landscape, and mixed media.",
-    },
-  ];
+  return pageMeta({
+    title: "Artists - Happy Wall Gallery",
+    description:
+      "Meet the artists of Happy Wall Gallery: Marzi, Naser, Noemi, and Ronan - painting, sculpture, landscape, and mixed media.",
+    image: "/og/artists.jpg",
+  });
 }
 
 export default function Artists() {

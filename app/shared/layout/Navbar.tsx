@@ -62,7 +62,7 @@ export function Navbar() {
         <Link to="/" className="justify-self-center" aria-label="Happy Wall Gallery — home">
           {/* mix-blend-multiply lets the logo's white background disappear into the cream navbar */}
           <img
-            src="/logo.png"
+            src="/logo.webp"
             alt="Happy Wall Gallery"
             className="h-20 w-auto object-contain mix-blend-multiply transition-all duration-500 md:h-24"
           />

@@ -8,7 +8,7 @@ export function Footer() {
         <div>
           {/* invert + screen renders the black-on-white logo as white marks on the dark footer */}
           <img
-            src="/logo.png"
+            src="/logo.webp"
             alt="Happy Wall Gallery"
             className="h-28 w-auto object-contain invert mix-blend-screen"
           />

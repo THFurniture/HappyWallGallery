@@ -17,9 +17,13 @@ export type Artist = {
 
 function collection(folder: string, artistName: string, files: string[]): Artwork[] {
   return files.map((file, i) => ({
-    src: encodeURI(`/ART/${folder}/${file}`),
+    src: encodeURI(`/ART/${folder}/${toWebp(file)}`),
     alt: `Work by ${artistName}, installed view ${i + 1}`,
   }));
+}
+
+function toWebp(file: string): string {
+  return file.replace(/\.(jpe?g|png)$/i, ".webp");
 }
 
 const artistRecords: Artist[] = [
@@ -36,8 +40,8 @@ const artistRecords: Artist[] = [
       "Marzi specializes in contemporary textured and abstract paintings, creating artworks that bring depth, movement, and character to interior spaces. Her process is driven by experimentation with layered textures, rich surfaces, and balanced compositions, resulting in pieces that feel both modern and timeless. Working primarily with acrylics and mixed media, she enjoys exploring different materials and techniques to create unique visual experiences. Every painting is thoughtfully handcrafted, with careful attention to texture, color harmony, and fine details.",
       "In addition to her personal collections, Marzi creates custom artwork tailored to each client's vision and space. She believes that art should not only complement an interior but also create a lasting emotional connection and a sense of atmosphere.",
     ],
-    profileIllustration: encodeURI("/ART/MARZI ART/MARZI-Photoroom.png"),
-    cover: encodeURI("/ART/MARZI ART/marzi-gold-floral-study.png"),
+    profileIllustration: encodeURI("/ART/MARZI ART/MARZI-Photoroom.webp"),
+    cover: encodeURI("/ART/MARZI ART/marzi-gold-floral-study.webp"),
     works: collection("MARZI ART", "Marzi Fakhr", [
       "marzi-gold-botanical-canopy.png",
       "marzi-gold-burst.png",
@@ -66,8 +70,8 @@ const artistRecords: Artist[] = [
       "For more than three decades, Naser Niki has dedicated his career to advancing the art and technology of architectural glass. His work blends traditional craftsmanship with innovative fabrication techniques, producing large-scale textured, kiln-formed, sand-carved, etched, and decorative glass installations for luxury residential, commercial, hospitality, and institutional projects worldwide.",
       "One of Niki's most recognized achievements was leading the creation of the custom textured glass cladding for the 2010 Vancouver Olympic Cauldron.",
     ],
-    profileIllustration: encodeURI("/ART/NASER ART/NASER-Photoroom.png"),
-    cover: encodeURI("/ART/NASER ART/naser-etched-glass-screen.png"),
+    profileIllustration: encodeURI("/ART/NASER ART/NASER-Photoroom.webp"),
+    cover: encodeURI("/ART/NASER ART/naser-etched-glass-screen.webp"),
     works: collection("NASER ART", "Naser Niki", [
       "naser-etched-glass-screen.png",
       "mirror-01-centered-1x1.png",
@@ -93,8 +97,8 @@ const artistRecords: Artist[] = [
       "For the past decade she has engaged her personal art practice alongside various professional decorative art practices. During this time, she has had the privilege of learning and mastering various art practices — some of which are now almost obsolete — from some of the best in the field.",
       "Kozikowska's personal artistic practice revolves around exploring colour and texture through the lens of the psychic undertows that underlie and influence everyday existence. As a professional fine and decorative artist, she has trained herself to work in a large variety of styles and mediums.",
     ],
-    profileIllustration: encodeURI("/ART/NOEMI ART/NOEMI-Photoroom.png"),
-    cover: encodeURI("/ART/NOEMI ART/noemi-coastal-posts-full.png"),
+    profileIllustration: encodeURI("/ART/NOEMI ART/NOEMI-Photoroom.webp"),
+    cover: encodeURI("/ART/NOEMI ART/noemi-coastal-posts-full.webp"),
     works: collection("NOEMI ART", "Noemi Kozikowska", [
       "noemi-aqua-wave-texture.png",
       "noemi-coastal-posts.png",
@@ -137,8 +141,8 @@ const artistRecords: Artist[] = [
       "Ronan Boyle was born in Derry, Northern Ireland and came to Canada as a child in 1974. Drawing, painting, and scouting since childhood, he is a self-taught artist.",
       "His main inspirations stem from the Pop movement of the '60s and the Do-It-Yourself movement of New York's punk scene in the late '70s and early '80s. His work has an edgy street aesthetic with a clear sophistication.",
     ],
-    profileIllustration: encodeURI("/ART/RONAN ART/RONAN-Photoroom.png"),
-    cover: encodeURI("/ART/RONAN ART/ronan-aqua-storm-break-full.png"),
+    profileIllustration: encodeURI("/ART/RONAN ART/RONAN-Photoroom.webp"),
+    cover: encodeURI("/ART/RONAN ART/ronan-aqua-storm-break-full.webp"),
     works: collection("RONAN ART", "Ronan Boyle", [
       "ronan-gold-horizon-field.png",
       "ronan-ochre-mist-vertical.png",

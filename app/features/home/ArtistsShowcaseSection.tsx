@@ -6,9 +6,9 @@ import { Reveal } from "../../shared/ui/Reveal";
 
 /** Per-artist image overrides for the home showcase (leaves each artist's global cover untouched). */
 const showcaseCoverOverrides: Record<string, string> = {
-  noemi: encodeURI("/ART/NOEMI ART/noemi-muted-coastal-expanse.png"),
-  ronan: encodeURI("/ART/RONAN ART/ronan-soft-mountain-haze.png"),
-  marzi: encodeURI("/ART/MARZI ART/marzi-gold-floral-study.png"),
+  noemi: encodeURI("/ART/NOEMI ART/noemi-muted-coastal-expanse.webp"),
+  ronan: encodeURI("/ART/RONAN ART/ronan-soft-mountain-haze.webp"),
+  marzi: encodeURI("/ART/MARZI ART/marzi-gold-floral-study.webp"),
 };
 
 export function ArtistsShowcaseSection() {

@@ -94,7 +94,11 @@ const environmentFiles: Record<string, string[]> = {
 };
 
 function environmentImage(slug: string, file: string): string {
-  return encodeURI(`/ART/${environmentFolders[slug]}/environments/${file}`);
+  return encodeURI(`/ART/${environmentFolders[slug]}/environments/${toWebp(file)}`);
+}
+
+function toWebp(file: string): string {
+  return file.replace(/\.(jpe?g|png)$/i, ".webp");
 }
 
 /**
