@@ -70,6 +70,14 @@ const artistRecords: Artist[] = [
     cover: encodeURI("/ART/NASER ART/naser-etched-glass-screen.png"),
     works: collection("NASER ART", "Naser Niki", [
       "naser-etched-glass-screen.png",
+      "mirror-01-centered-1x1.png",
+      "mirror-02-centered-1x1.png",
+      "mirror-03-centered-1x1.png",
+      "mirror-04-centered-1x1.png",
+      "mirror-05-centered-1x1.png",
+      "mirror-06-centered-1x1.png",
+      "mirror-07-centered-1x1.png",
+      "mirror-08-centered-1x1.png",
     ]),
   },
   {
