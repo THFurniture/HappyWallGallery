@@ -93,6 +93,7 @@ const artistRecords: Artist[] = [
       "mirror-11-centered-1x1.png",
       "mirror-12-centered-1x1.png",
       "mirror-13-centered-1x1.png",
+      "naser-photoroom-art.png",
     ]),
   },
   {
