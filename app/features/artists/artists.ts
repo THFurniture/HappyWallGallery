@@ -88,8 +88,6 @@ const artistRecords: Artist[] = [
       "mirror-06-centered-1x1.png",
       "mirror-07-centered-1x1.png",
       "mirror-08-centered-1x1.png",
-      "mirror-09-centered-1x1.png",
-      "mirror-10-centered-1x1.png",
       "mirror-11-centered-1x1.png",
       "mirror-12-centered-1x1.png",
       "mirror-13-centered-1x1.png",

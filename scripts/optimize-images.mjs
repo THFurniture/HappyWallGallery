@@ -12,14 +12,14 @@ const imageExtensions = new Set([".jpg", ".jpeg", ".png"]);
 sharp.cache(false);
 
 const ogSources = [
-  ["home.jpg", "ART/RONAN ART/ronan-blue-gold-wave-full.png"],
-  ["artists.jpg", "ART/NOEMI ART/noemi-coastal-posts-full.png"],
-  ["inspired.jpg", "ART/MARZI ART/marzi-gold-botanical-canopy.png"],
-  ["contact.jpg", "ART/NASER ART/naser-etched-glass-screen.png"],
-  ["artist-marzi.jpg", "ART/MARZI ART/marzi-gold-floral-study.png"],
-  ["artist-naser.jpg", "ART/NASER ART/mirror-01-centered-1x1.png"],
-  ["artist-noemi.jpg", "ART/NOEMI ART/noemi-gold-mineral-bloom.png"],
-  ["artist-ronan.jpg", "ART/RONAN ART/ronan-aqua-storm-break-full.png"],
+  ["home.jpg", "ART/RONAN ART/ronan-blue-gold-wave-full.webp"],
+  ["artists.jpg", "ART/NOEMI ART/noemi-coastal-posts-full.webp"],
+  ["inspired.jpg", "ART/MARZI ART/marzi-gold-botanical-canopy.webp"],
+  ["contact.jpg", "ART/NOEMI ART/noemi-panoramic-gold-horizon.webp"],
+  ["artist-marzi.jpg", "ART/MARZI ART/marzi-gold-floral-study.webp"],
+  ["artist-naser.jpg", "ART/NASER ART/naser-blue-glass-panel-suite.webp"],
+  ["artist-noemi.jpg", "ART/NOEMI ART/noemi-gold-mineral-bloom.webp"],
+  ["artist-ronan.jpg", "ART/RONAN ART/ronan-aqua-storm-break-full.webp"],
 ];
 
 const standaloneImages = [["logo.png", "logo.webp"]];
