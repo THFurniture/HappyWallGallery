@@ -1,45 +1,60 @@
 import { useState } from "react";
 import { artists } from "../artists/artists";
 
-const GALLERY_EMAIL = "hello@happywallgallery.com";
+const GALLERY_EMAIL = "hellothufurniture@gmail.com";
 
 const inputClass =
   "w-full border-b border-line bg-transparent py-3 text-ink placeholder:text-soft/70 focus:border-ink focus:outline-none transition-colors";
 
+type FormStatus = "idle" | "success" | "error";
+
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<FormStatus>("idle");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get("name") ?? "");
-    const interest = String(data.get("interest") ?? "");
-    const message = String(data.get("message") ?? "");
+    setStatus("idle");
+    setIsSubmitting(true);
 
-    const subject = `Gallery enquiry${interest ? ` — ${interest}` : ""}`;
-    const body = `${message}\n\n— ${name}`;
-    window.location.href = `mailto:${GALLERY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
-  }
+    const form = event.currentTarget;
+    const data = new FormData(form);
 
-  if (sent) {
-    return (
-      <div className="border border-line bg-parchment p-10 text-center">
-        <p className="font-display text-2xl">Thank you.</p>
-        <p className="mt-4 leading-relaxed text-ink/70">
-          Your email draft has been opened — send it off and we will be in touch shortly. If
-          nothing opened, you can write to us directly at{" "}
-          <a href={`mailto:${GALLERY_EMAIL}`} className="underline underline-offset-4">
-            {GALLERY_EMAIL}
-          </a>
-          .
-        </p>
-      </div>
-    );
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: String(data.get("name") ?? ""),
+          email: String(data.get("email") ?? ""),
+          interest: String(data.get("interest") ?? ""),
+          message: String(data.get("message") ?? ""),
+          website: String(data.get("website") ?? ""),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Contact request failed");
+      }
+
+      setStatus("success");
+      form.reset();
+    } catch {
+      setStatus("error");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
+      <label className="hidden">
+        <span>Website</span>
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+      </label>
+
       <div className="grid gap-8 sm:grid-cols-2">
         <label className="block">
           <span className="text-xs font-medium uppercase tracking-[0.25em] text-soft">Name</span>
@@ -79,18 +94,36 @@ export function ContactForm() {
           name="message"
           required
           rows={5}
-          placeholder="Tell us about the space, the mood, or the piece you have in mind…"
+          placeholder="Tell us about the space, the mood, or the piece you have in mind..."
           className={inputClass}
         />
       </label>
 
+      <div aria-live="polite" className="min-h-6 text-sm leading-relaxed">
+        {status === "success" ? (
+          <p className="text-ink/75">
+            Thank you. Your message has been sent and we will be in touch shortly.
+          </p>
+        ) : null}
+        {status === "error" ? (
+          <p className="text-ink/75">
+            Something went wrong. Please email us directly at{" "}
+            <a href={`mailto:${GALLERY_EMAIL}`} className="underline underline-offset-4">
+              {GALLERY_EMAIL}
+            </a>
+            .
+          </p>
+        ) : null}
+      </div>
+
       <button
         type="submit"
-        className="group inline-flex items-center gap-3 bg-ink px-7 py-4 text-xs font-medium uppercase tracking-[0.25em] text-cream transition-colors hover:bg-ink/85"
+        disabled={isSubmitting}
+        className="group inline-flex items-center gap-3 bg-ink px-7 py-4 text-xs font-medium uppercase tracking-[0.25em] text-cream transition-colors hover:bg-ink/85 disabled:cursor-not-allowed disabled:bg-ink/60"
       >
-        Send message
+        {isSubmitting ? "Sending..." : "Send message"}
         <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1.5">
-          →
+          -&gt;
         </span>
       </button>
     </form>

@@ -12,7 +12,7 @@ export function ContactPage() {
             Let&rsquo;s find your piece.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
-            Questions about a work, an artist, a commission, or a viewing — we answer every message
+            Questions about a work, an artist, a commission, or a viewing - we answer every message
             personally.
           </p>
         </Reveal>

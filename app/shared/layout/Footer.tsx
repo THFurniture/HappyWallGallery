@@ -38,11 +38,20 @@ export function Footer() {
           <ul className="mt-6 space-y-3 text-sm leading-relaxed text-cream/70">
             <li>Vancouver, British Columbia</li>
             <li>
-              <a href="mailto:hello@happywallgallery.com" className="transition-colors hover:text-cream">
-                hello@happywallgallery.com
+              <a
+                href="mailto:hellothufurniture@gmail.com"
+                className="transition-colors hover:text-cream"
+              >
+                hellothufurniture@gmail.com
               </a>
             </li>
-            <li>By appointment, Tuesday – Saturday</li>
+            <li>
+              <a href="tel:+17785806609" className="transition-colors hover:text-cream">
+                778 580 6609
+              </a>
+            </li>
+            <li>Monday - Friday: 10:00 - 5:00 pm</li>
+            <li>by Appointment only</li>
           </ul>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
             <Link
@@ -63,7 +72,7 @@ export function Footer() {
 
       <div className="border-t border-cream/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-6 text-xs tracking-widest text-cream/40 md:flex-row md:items-center md:justify-between md:px-10">
-          <p>© {new Date().getFullYear()} Happy Wall Gallery. All rights reserved.</p>
+          <p>Copyright {new Date().getFullYear()} Happy Wall Gallery. All rights reserved.</p>
           <p>Custom Art that inspires.</p>
         </div>
       </div>
