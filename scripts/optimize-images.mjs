@@ -3,7 +3,9 @@ import path from "node:path";
 import sharp from "sharp";
 
 const root = process.cwd();
-const artDir = path.join(root, "public", "ART");
+const publicDir = path.join(root, "public");
+const sourcesDir = path.join(root, "assets", "image-sources");
+const artDir = path.join(sourcesDir, "ART");
 const ogDir = path.join(root, "public", "og");
 const maxBytes = 150 * 1024;
 const targetBytes = 145 * 1024;
@@ -22,7 +24,7 @@ const ogSources = [
   ["artist-ronan.jpg", "ART/RONAN ART/ronan-aqua-storm-break-full.webp"],
 ];
 
-const standaloneImages = [["logo.png", "logo.webp"]];
+const standaloneImages = [["logos/logo.png", "logos/logo.webp"]];
 
 async function walk(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -111,7 +113,9 @@ async function optimizeArtImages() {
   const results = [];
 
   for (const input of files) {
-    const output = input.replace(/\.(jpe?g|png)$/i, ".webp");
+    const relativeOutput = path.relative(sourcesDir, input).replace(/\.(jpe?g|png)$/i, ".webp");
+    const output = path.join(publicDir, relativeOutput);
+    await fs.mkdir(path.dirname(output), { recursive: true });
     const before = await fileSize(input);
     const after = await encodeWebp(input, output);
 
@@ -153,8 +157,9 @@ async function optimizeStandaloneImages() {
   const results = [];
 
   for (const [inputName, outputName] of standaloneImages) {
-    const input = path.join(root, "public", inputName);
-    const output = path.join(root, "public", outputName);
+    const input = path.join(sourcesDir, inputName);
+    const output = path.join(publicDir, outputName);
+    await fs.mkdir(path.dirname(output), { recursive: true });
     const after = await encodeWebp(input, output);
 
     if (after > maxBytes) {
