@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { useState } from "react";
 import { Link } from "react-router";
 import { motion } from "motion/react";
@@ -96,6 +97,7 @@ export function InspiredPage() {
                       className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-parchment focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                     >
                       <img
+                        {...imageAttributes(scene.image, "auto, 100vw")}
                         src={scene.image}
                         alt={scene.alt}
                         loading="lazy"

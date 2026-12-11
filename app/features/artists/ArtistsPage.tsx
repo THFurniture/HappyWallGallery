@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { Link } from "react-router";
 import { Reveal } from "../../shared/ui/Reveal";
 import { artists } from "./artists";
@@ -30,6 +31,7 @@ export function ArtistsPage() {
             >
               <div className="overflow-hidden">
                 <img
+                  {...imageAttributes(artist.cover, "auto, 100vw")}
                   src={artist.cover}
                   alt={`Work by ${artist.name}`}
                   loading="lazy"

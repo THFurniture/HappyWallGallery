@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "motion/react";
@@ -62,6 +63,7 @@ export function Navbar() {
         <Link to="/" className="justify-self-center" aria-label="Happy Wall Gallery — home">
           {/* mix-blend-multiply lets the logo's white background disappear into the cream navbar */}
           <img
+            {...imageAttributes("/logos/logo.webp", "200px")}
             src="/logos/logo.webp"
             alt="Happy Wall Gallery"
             className="h-20 w-auto object-contain mix-blend-multiply transition-all duration-500 md:h-24"

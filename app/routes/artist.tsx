@@ -14,6 +14,7 @@ export function loader({ params }: Route.LoaderArgs) {
 export function meta({ loaderData }: Route.MetaArgs) {
   if (!loaderData) return [{ title: "Artist - Happy Wall Gallery" }];
   return pageMeta({
+    path: "/artists/" + loaderData.artist.slug,
     title: `${loaderData.artist.name} - Happy Wall Gallery`,
     description: loaderData.artist.tagline,
     image: `/og/artist-${loaderData.artist.slug}.jpg`,

@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { useState } from "react";
 import { Link } from "react-router";
 import { motion } from "motion/react";
@@ -30,6 +31,7 @@ export function ArtistDetailPage({ artist }: { artist: Artist }) {
           <Reveal delay={0.12}>
             <figure className="mx-auto flex aspect-square w-full max-w-[22rem] items-end justify-center sm:max-w-[26rem] md:ml-auto md:mr-0">
               <img
+                {...imageAttributes(artist.profileIllustration)}
                 src={artist.profileIllustration}
                 alt={`Line art profile illustration of ${artist.name}`}
                 className="h-full w-full object-contain p-6"
@@ -83,6 +85,7 @@ export function ArtistDetailPage({ artist }: { artist: Artist }) {
                   className="group relative block w-full cursor-zoom-in overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                 >
                   <img
+                    {...imageAttributes(work.src, "auto, 100vw")}
                     src={work.src}
                     alt={work.alt}
                     loading="lazy"

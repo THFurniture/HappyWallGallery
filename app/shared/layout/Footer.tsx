@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { Link } from "react-router";
 import { artists } from "../../features/artists/artists";
 
@@ -8,6 +9,8 @@ export function Footer() {
         <div>
           {/* invert + screen renders the black-on-white logo as white marks on the dark footer */}
           <img
+            {...imageAttributes("/logos/logo.webp", "200px")}
+            loading="lazy"
             src="/logos/logo.webp"
             alt="Happy Wall Gallery"
             className="h-28 w-auto object-contain invert mix-blend-screen"

@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { motion } from "motion/react";
 import { ArrowLink } from "../../shared/ui/ArrowLink";
 
@@ -13,12 +14,14 @@ export function HeroSection() {
     <section className="relative flex min-h-svh items-center overflow-hidden">
       <motion.div
         className="absolute inset-0"
-        initial={{ scale: 1.08, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
+        initial={{ scale: 1.08 }}
+        animate={{ scale: 1 }}
         transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
       >
         <img
+          {...imageAttributes(heroImage)}
           src={heroImage}
+          fetchPriority="high"
           alt="Aqua and gold abstract work by Ronan"
           className="h-full w-full object-cover"
         />

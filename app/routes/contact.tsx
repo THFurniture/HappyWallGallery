@@ -19,6 +19,7 @@ function isValidEmail(value: string) {
 
 export function meta() {
   return pageMeta({
+    path: "/contact",
     title: "Contact - Happy Wall Gallery",
     description:
       "Get in touch with Happy Wall Gallery about works, artists, commissions, and private viewings.",

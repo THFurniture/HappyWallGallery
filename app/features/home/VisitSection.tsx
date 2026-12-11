@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { Reveal } from "../../shared/ui/Reveal";
 import { ArrowLink } from "../../shared/ui/ArrowLink";
 
@@ -8,6 +9,7 @@ export function VisitSection() {
     <section className="grid md:grid-cols-2">
       <div className="overflow-hidden">
         <img
+          {...imageAttributes(visitImage, "auto, 100vw")}
           src={visitImage}
           alt="A serene coastal painting by Noemi above a bed in soft light"
           loading="lazy"

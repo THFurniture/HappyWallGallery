@@ -1,3 +1,4 @@
+import { imageAttributes } from "../../image-attributes";
 import { Link } from "react-router";
 import { motion } from "motion/react";
 import { artists } from "../artists/artists";
@@ -34,6 +35,7 @@ export function ArtistsShowcaseSection() {
             <Link to={`/artists/${artist.slug}`} className="group block">
               <div className="aspect-[3/4] w-full overflow-hidden">
                 <img
+                  {...imageAttributes(showcaseCoverOverrides[artist.slug] ?? artist.cover, "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw")}
                   src={showcaseCoverOverrides[artist.slug] ?? artist.cover}
                   alt={`Work by ${artist.name}`}
                   loading="lazy"
