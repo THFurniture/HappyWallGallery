@@ -14,6 +14,7 @@ import { Navbar } from "./shared/layout/Navbar";
 import { Footer } from "./shared/layout/Footer";
 
 export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: "/favicon.ico" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",
